@@ -63,15 +63,33 @@ public class HibernateLapApplication {
 			Student savedStudent = entityManager.find(Student.class, student.getId());
 			System.out.println(savedStudent);
 
-//
+			// Detach student and merge
+			entityManager.detach(savedStudent);
+			savedStudent.setName("Ahmed Yasser");
+
+			transaction.begin();
+			savedStudent = entityManager.merge(savedStudent);
+			transaction.commit();
+			System.out.println("Merged student: " + savedStudent);
+
+			// Remove a course
+			transaction.begin();
+			Course courseToRemove = entityManager.find(Course.class, course1.getId());
+			if (courseToRemove != null) {
+				savedStudent.removeCourse(courseToRemove);
+				entityManager.remove(courseToRemove);
+			}
+			transaction.commit();
+
+			// Clear context = all managed entities are detached
+			entityManager.clear();
+
+			// remove after clearing = error
 //			transaction.begin();
-//			savedStudent.setName("Ahmed Yasser");
-//			savedStudent.setAge(26);
+//			entityManager.remove(course2);
 //			transaction.commit();
 
-//			transaction.begin();
-//			entityManager.remove(savedStudent);
-//			transaction.commit();
+
 			entityManager.close();
 			entityManagerFactory.close();
 

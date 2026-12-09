@@ -7,8 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -33,7 +33,7 @@ public class Student {
 	private StudentDetail studentDetail;
 
 	@OneToMany(mappedBy = "student", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-	private Set<Course> courses = new HashSet<>();
+	private List<Course> courses = new ArrayList<>();
 
 	public void addCourse(Course course) {
 		if (course == null || courses.contains(course)) {
